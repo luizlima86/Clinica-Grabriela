@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dra. Gabriela Diniz | CRO-RJ: 44051 — Gestão Clínica & Financeira</title>
+  <meta name="theme-color" content="#A37E6B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dra. Gabriela Diniz" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nude: {
+              50: '#FAF6F3',
+              100: '#F4ECE6',
+              200: '#E8D8CE',
+              300: '#D4B9A8',
+              400: '#BA9682',
+              500: '#A37E6B',
+              600: '#8A6756',
+              700: '#6E5042',
+              800: '#4F382E',
+              900: '#33221B',
+            },
+            gold: {
+              light: '#F3E3CE',
+              DEFAULT: '#C69C6D',
+              dark: '#8C6239',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #FAF6F3;
+      --brand-nude: #A37E6B;
+      --brand-nude-dark: #8A6756;
+      --gold-grad: linear-gradient(135deg, #EAD1B5 0%, #C69C6D 48%, #8C6239 100%);
+      --nude-grad: linear-gradient(145deg, #B5907C 0%, #9E7865 55%, #846150 100%);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: #33221B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    .gold-gradient-bg {
+      background: var(--gold-grad);
+    }
+
+    .nude-gradient-bg {
+      background: var(--nude-grad);
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #D9B68C 0%, #9E7245 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-elevated {
+      background: #FFFFFF;
+      border: 1px solid #E8D8CE;
+      box-shadow: 0 6px 24px -6px rgba(138, 103, 86, 0.12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-receipt-area, #print-receipt-area * { visibility: visible; }
+      #print-receipt-area {
+        position: fixed;
+        inset: 0;
+        background: white;
+        padding: 32px;
+        z-index: 9999;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- ===================== TELA DE LOGIN / ACESSO ===================== -->
+  <div id="auth-screen" class="fixed inset-0 z-50 nude-gradient-bg flex flex-col items-center justify-center p-5 overflow-y-auto">
+    <div class="w-full max-w-md bg-nude-50 rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold/40 my-auto">
+      <!-- Logo Circular GD -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-28 h-28 rounded-full shadow-lg flex items-center justify-center mb-3" style="background: radial-gradient(circle at 30% 30%, #B8937F, #8D6A58); border: 2px solid #D9B68C;">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <defs>
+              <linearGradient id="goldLogoGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5E4CE"/>
+                <stop offset="50%" stop-color="#C89D6C"/>
+                <stop offset="100%" stop-color="#875D34"/>
+              </linearGradient>
+              <path id="topArcAuth" d="M 32,100 A 68,68 0 1,1 168,100" />
+              <path id="botArcAuth" d="M 30,104 A 70,70 0 0,0 170,104" />
+            </defs>
+            <circle cx="100" cy="100" r="93" fill="none" stroke="url(#goldLogoGradAuth)" stroke-width="2.5"/>
+            <text fill="#FAF4EE" font-size="11.5" font-weight="600" letter-spacing="4.2" font-family="Plus Jakarta Sans, sans-serif">
+              <textPath href="#topArcAuth" startOffset="50%" text-anchor="middle">DRA. GABRIELA DINIZ</textPath>
+            </text>
+            <text fill="#FAF4EE" font-size="11" font-weight="600" letter-spacing="4" font-family="Plus Jakarta Sans, sans-serif">
+              <textPath href="#botArcAuth" startOffset="50%" text-anchor="middle">CRO-RJ: 44051</textPath>
+            </text>
+            <text x="95" y="118" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="76" font-weight="700" fill="url(#goldLogoGradAuth)">G</text>
+            <text x="112" y="123" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="56" font-weight="700" fill="url(#goldLogoGradAuth)">D</text>
+          </svg>
+        </div>
+        <h1 class="font-serif text-2xl font-bold text-nude-900 tracking-wide">Dra. Gabriela Diniz</h1>
+        <p class="text-xs uppercase tracking-[0.2em] text-nude-600 font-semibold mt-0.5">CRO-RJ: 44051 • Gestão Clínica</p>
+      </div>
+
+      <!-- Abas Entrar / Criar Conta -->
+      <div class="grid grid-cols-2 bg-nude-200/70 p-1 rounded-xl mb-4 text-sm font-semibold">
+        <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-nude-900 shadow-sm transition">Entrar</button>
+        <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-nude-700 transition">Cadastrar Usuário</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="auth-name-field" class="hidden">
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Seu Nome</label>
+          <input type="text" id="auth-name" placeholder="Ex: Dra. Gabriela ou Esposo" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm focus:outline-none focus:border-nude-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">E-mail</label>
+          <input type="email" id="auth-email" required placeholder="seuemail@exemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm focus:outline-none focus:border-nude-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Senha</label>
+          <input type="password" id="auth-password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm focus:outline-none focus:border-nude-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Código da Clínica (Opcional para sincronizar)</label>
+          <input type="text" id="auth-clinic-code" placeholder="Ex: GD-44051" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm uppercase focus:outline-none focus:border-nude-500" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl nude-gradient-bg text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
+          Acessar Sistema
+        </button>
+      </form>
+
+      <div class="relative my-4 flex items-center justify-center">
+        <div class="border-t border-nude-200 w-full"></div>
+        <span class="bg-nude-50 px-3 text-[11px] uppercase tracking-wider text-nude-500">ou</span>
+        <div class="border-t border-nude-200 w-full"></div>
+      </div>
+
+      <button type="button" onclick="enterOfflineMode()" class="w-full py-2.5 rounded-xl border border-nude-300 bg-white text-nude-800 font-semibold text-xs hover:bg-nude-100 transition flex items-center justify-center gap-2">
+        <i data-lucide="smartphone" class="w-4 h-4 text-nude-500"></i>
+        Entrar Direto (Uso Rápido neste Aparelho)
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== TELA DE BLOQUEIO PIN ===================== -->
+  <div id="pin-lock-screen" class="hidden fixed inset-0 z-50 nude-gradient-bg flex flex-col items-center justify-center p-6 text-white">
+    <div class="w-20 h-20 rounded-full bg-white/15 border border-gold-light/50 flex items-center justify-center mb-4">
+      <i data-lucide="lock" class="w-9 h-9 text-gold-light"></i>
+    </div>
+    <h2 class="font-serif text-2xl font-bold">Acesso Protegido</h2>
+    <p class="text-xs text-nude-100 mt-1 mb-6">Digite o PIN de 4 dígitos da clínica</p>
+    <input type="password" id="pin-unlock-input" maxlength="4" inputmode="numeric" placeholder="••••" oninput="checkPinUnlock(this.value)"
+      class="w-40 text-center text-2xl tracking-[0.5em] py-3 rounded-2xl bg-white/15 border border-white/30 text-white placeholder-white/50 focus:outline-none" />
+    <p id="pin-error-msg" class="text-xs text-red-200 mt-2 hidden">PIN incorreto. Tente novamente.</p>
+  </div>
+
+  <!-- ===================== CABEÇALHO SUPERIOR ===================== -->
+  <header class="nude-gradient-bg text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Mini Logo Circular -->
+        <div class="w-12 h-12 rounded-full shrink-0 shadow-inner" style="background: radial-gradient(circle at 30% 30%, #B8937F, #8D6A58); border: 1.5px solid #E5C7A3;">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <defs>
+              <linearGradient id="goldHeaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E7D3"/>
+                <stop offset="50%" stop-color="#C89D6C"/>
+                <stop offset="100%" stop-color="#875D34"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="url(#goldHeaderGrad)" stroke-width="3"/>
+            <text x="94" y="122" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="88" font-weight="700" fill="url(#goldHeaderGrad)">G</text>
+            <text x="115" y="128" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="64" font-weight="700" fill="url(#goldHeaderGrad)">D</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold leading-tight tracking-wide">Dra. Gabriela Diniz</h1>
+          <div class="flex items-center gap-2 text-[11px] text-nude-100">
+            <span>CRO-RJ: 44051</span>
+            <span>•</span>
+            <span id="header-clinic-badge" class="bg-white/15 px-2 py-0.5 rounded-full font-medium">Clínica GD-44051</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openInstallModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 border border-white/20 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Instalar App</span>
+        </button>
+        <button onclick="logoutUser()" title="Sair / Trocar Usuário" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- ABA 1: DASHBOARD / INÍCIO -->
+    <section id="view-dashboard" class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="text-xs text-nude-600 font-medium" id="welcome-user-label">Bem-vinda ao painel financeiro</p>
+          <h2 class="font-serif text-2xl font-bold text-nude-900">Visão Geral da Clínica</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openPatientModal()" class="nude-gradient-bg text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Novo Paciente
+          </button>
+          <button onclick="openTransactionModal()" class="bg-white border border-nude-300 text-nude-800 text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-nude-500"></i> Lançar Caixa
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="card-elevated rounded-2xl p-4">
+          <div class="flex items-center justify-between text-emerald-700 mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nude-600">Recebido (Mês)</span>
+            <i data-lucide="arrow-down-left" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <p id="kpi-received" class="text-xl sm:text-2xl font-bold text-nude-900">R$ 0,00</p>
+          <span class="text-[11px] text-emerald-700 font-medium">Entradas confirmadas</span>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nude-600">A Receber</span>
+            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+          </div>
+          <p id="kpi-pending" class="text-xl sm:text-2xl font-bold text-nude-900">R$ 0,00</p>
+          <span id="kpi-pending-count" class="text-[11px] text-amber-700 font-medium">0 parcelas em aberto</span>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nude-600">Despesas (Mês)</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-600"></i>
+          </div>
+          <p id="kpi-expenses" class="text-xl sm:text-2xl font-bold text-nude-900">R$ 0,00</p>
+          <span class="text-[11px] text-rose-700 font-medium">Custos operacionais</span>
+        </div>
+
+        <div class="rounded-2xl p-4 nude-gradient-bg text-white shadow-md">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nude-100">Saldo Líquido</span>
+            <i data-lucide="wallet" class="w-4 h-4 text-gold-light"></i>
+          </div>
+          <p id="kpi-balance" class="text-xl sm:text-2xl font-bold">R$ 0,00</p>
+          <span class="text-[11px] text-nude-100">Resultado do período</span>
+        </div>
+      </div>
+
+      <!-- Gráfico + Próximos Vencimentos -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="card-elevated rounded-2xl p-4 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-serif text-lg font-bold text-nude-900">Fluxo Financeiro (Últimos 6 Meses)</h3>
+            <span class="text-xs text-nude-500">Receitas x Despesas</span>
+          </div>
+          <div class="h-60">
+            <canvas id="cashflowChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-serif text-lg font-bold text-nude-900">Próximos Recebimentos</h3>
+            <button onclick="switchTab('receivables')" class="text-xs font-semibold text-nude-600 hover:underline">Ver todos</button>
+          </div>
+          <div id="dashboard-upcoming-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-60 pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: PACIENTES -->
+    <section id="view-patients" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-nude-900">Pacientes & Tratamentos</h2>
+          <p class="text-xs text-nude-600">Cadastro clínico, planos de tratamento e parcelas</p>
+        </div>
+        <button onclick="openPatientModal()" class="nude-gradient-bg text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+          <i data-lucide="user-plus" class="w-4 h-4"></i> Cadastrar Paciente
+        </button>
+      </div>
+
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-nude-400 absolute left-3.5 top-3"></i>
+        <input type="text" id="patient-search" oninput="renderPatients()" placeholder="Buscar paciente por nome, telefone ou procedimento..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-nude-200 bg-white text-sm focus:outline-none focus:border-nude-500" />
+      </div>
+
+      <div id="patients-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ABA 3: CONTAS A RECEBER -->
+    <section id="view-receivables" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-nude-900">Recebimentos & Parcelas</h2>
+          <p class="text-xs text-nude-600">Baixa de pagamentos, cobrança WhatsApp e recibo timbrado</p>
+        </div>
+        <div class="flex gap-1.5 bg-nude-100 p-1 rounded-xl text-xs font-semibold">
+          <button onclick="setReceivableFilter('all')" id="rec-filter-all" class="px-3 py-1.5 rounded-lg bg-white text-nude-900 shadow-sm">Todos</button>
+          <button onclick="setReceivableFilter('pending')" id="rec-filter-pending" class="px-3 py-1.5 rounded-lg text-nude-600">Pendentes</button>
+          <button onclick="setReceivableFilter('paid')" id="rec-filter-paid" class="px-3 py-1.5 rounded-lg text-nude-600">Pagos</button>
+        </div>
+      </div>
+
+      <div id="receivables-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ABA 4: FLUXO DE CAIXA -->
+    <section id="view-cashflow" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-nude-900">Fluxo de Caixa</h2>
+          <p class="text-xs text-nude-600">Histórico completo de entradas e saídas da clínica</p>
+        </div>
+        <button onclick="openTransactionModal()" class="nude-gradient-bg text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-4 h-4"></i> Novo Lançamento
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <select id="cf-type-filter" onchange="renderCashflow()" class="px-3 py-2 rounded-xl border border-nude-200 bg-white text-xs font-medium text-nude-800">
+          <option value="all">Todas as movimentações</option>
+          <option value="income">Somente Entradas (+)</option>
+          <option value="expense">Somente Saídas (-)</option>
+        </select>
+        <input type="month" id="cf-month-filter" onchange="renderCashflow()" class="px-3 py-2 rounded-xl border border-nude-200 bg-white text-xs font-medium text-nude-800" />
+      </div>
+
+      <div id="cashflow-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ABA 5: MAIS / COMPARTILHAR & AJUSTES -->
+    <section id="view-settings" class="hidden space-y-4">
+      <div>
+        <h2 class="font-serif text-2xl font-bold text-nude-900">Compartilhamento & Ajustes</h2>
+        <p class="text-xs text-nude-600">Sincronização entre aparelhos, backup e segurança do aplicativo</p>
+      </div>
+
+      <!-- Compartilhar com Esposa / Equipe -->
+      <div class="card-elevated rounded-2xl p-5 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-nude-100 flex items-center justify-center text-nude-600">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-nude-900">Uso Conjunto (Você e sua Esposa)</h3>
+            <p class="text-xs text-nude-600">Envie o código ou backup atualizado pelo WhatsApp</p>
+          </div>
+        </div>
+        <div class="bg-nude-50 border border-nude-200 rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] text-nude-500 block">Código da Clínica</span>
+            <strong id="settings-clinic-code" class="text-base font-bold text-nude-900 tracking-wider">GD-44051</strong>
+          </div>
+          <button onclick="shareClinicWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Enviar no WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Instalar como App -->
+      <div class="card-elevated rounded-2xl p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-nude-100 flex items-center justify-center text-nude-600">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-nude-900">Adicionar à Tela Inicial (iOS e Android)</h3>
+            <p class="text-xs text-nude-600">Use como aplicativo nativo com o ícone GD</p>
+          </div>
+        </div>
+        <button onclick="openInstallModal()" class="nude-gradient-bg text-white text-xs font-semibold px-3.5 py-2 rounded-xl shrink-0">
+          Ver Passo a Passo
+        </button>
+      </div>
+
+      <!-- Segurança PIN -->
+      <div class="card-elevated rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-nude-100 flex items-center justify-center text-nude-600">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-nude-900">Bloqueio por PIN de 4 Dígitos</h3>
+              <p class="text-xs text-nude-600">Protege os dados financeiros ao abrir o app</p>
+            </div>
+          </div>
+          <span id="pin-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-nude-100 text-nude-700">Desativado</span>
+        </div>
+        <div class="flex gap-2">
+          <input type="password" id="new-pin-input" maxlength="4" inputmode="numeric" placeholder="Novo PIN (4 números)" class="px-3 py-2 rounded-xl border border-nude-200 text-xs w-44" />
+          <button onclick="savePinSetting()" class="bg-nude-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl">Salvar PIN</button>
+          <button onclick="removePinSetting()" class="border border-nude-300 text-nude-700 text-xs font-semibold px-3 py-2 rounded-xl">Remover</button>
+        </div>
+      </div>
+
+      <!-- Backup & Exportação -->
+      <div class="card-elevated rounded-2xl p-5 space-y-3">
+        <h3 class="font-bold text-sm text-nude-900">Backup e Planilhas</h3>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportBackupJSON()" class="bg-nude-100 hover:bg-nude-200 text-nude-900 text-xs font-semibold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i> Exportar Backup (.json)
+          </button>
+          <label class="bg-nude-100 hover:bg-nude-200 text-nude-900 text-xs font-semibold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i> Importar Backup (.json)
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+          <button onclick="exportCSV()" class="bg-nude-100 hover:bg-nude-200 text-nude-900 text-xs font-semibold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Exportar Caixa (.csv)
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== BARRA DE NAVEGAÇÃO INFERIOR ===================== -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-nude-200 z-30 shadow-lg">
+    <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-nude-600 font-semibold">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="text-[10px]">Início</span>
+      </button>
+      <button onclick="switchTab('patients')" id="nav-patients" class="nav-btn flex flex-col items-center justify-center gap-1 text-nude-400">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span class="text-[10px]">Pacientes</span>
+      </button>
+      <button onclick="switchTab('receivables')" id="nav-receivables" class="nav-btn flex flex-col items-center justify-center gap-1 text-nude-400">
+        <i data-lucide="hand-coins" class="w-5 h-5"></i>
+        <span class="text-[10px]">Receber</span>
+      </button>
+      <button onclick="switchTab('cashflow')" id="nav-cashflow" class="nav-btn flex flex-col items-center justify-center gap-1 text-nude-400">
+        <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+        <span class="text-[10px]">Caixa</span>
+      </button>
+      <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-nude-400">
+        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        <span class="text-[10px]">Mais</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== MODAL: NOVO PACIENTE ===================== -->
+  <div id="patient-modal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-nude-900">Cadastrar Paciente</h3>
+        <button onclick="closeModal('patient-modal')" class="p-1.5 rounded-lg text-nude-500 hover:bg-nude-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="savePatient(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Nome Completo *</label>
+          <input type="text" id="pat-name" required placeholder="Nome do paciente" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">WhatsApp / Telefone</label>
+            <input type="tel" id="pat-phone" placeholder="(21) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">CPF (Opcional)</label>
+            <input type="text" id="pat-cpf" placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Procedimento / Tratamento *</label>
+          <input type="text" id="pat-procedure" required placeholder="Ex: Harmonização, Clareamento, Prótese" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">Valor Total (R$)</label>
+            <input type="number" step="0.01" id="pat-total" required placeholder="1500.00" class="w-full px-3 py-2.5 rounded-xl border border-nude-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">Parcelas</label>
+            <input type="number" min="1" max="36" id="pat-installments" value="1" required class="w-full px-3 py-2.5 rounded-xl border border-nude-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">1º Vencimento</label>
+            <input type="date" id="pat-first-due" required class="w-full px-2.5 py-2.5 rounded-xl border border-nude-200 text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Observações Clínicas</label>
+          <textarea id="pat-notes" rows="2" placeholder="Anotações iniciais do prontuário..." class="w-full px-3.5 py-2 rounded-xl border border-nude-200 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl nude-gradient-bg text-white font-semibold text-sm shadow-md">Salvar Paciente e Gerar Parcelas</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: NOVO LANÇAMENTO CAIXA ===================== -->
+  <div id="transaction-modal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-nude-900">Lançamento no Fluxo de Caixa</h3>
+        <button onclick="closeModal('transaction-modal')" class="p-1.5 rounded-lg text-nude-500 hover:bg-nude-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveTransaction(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="tx-type" value="income" checked class="peer hidden" />
+            <div class="py-2.5 text-center rounded-xl border border-nude-200 text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600">Entrada (+)</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="tx-type" value="expense" class="peer hidden" />
+            <div class="py-2.5 text-center rounded-xl border border-nude-200 text-xs font-bold peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600">Saída / Despesa (-)</div>
+          </label>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Descrição *</label>
+          <input type="text" id="tx-desc" required placeholder="Ex: Consulta avulsa, Material dental, Aluguel" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">Valor (R$) *</label>
+            <input type="number" step="0.01" id="tx-amount" required placeholder="250.00" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">Data *</label>
+            <input type="date" id="tx-date" required class="w-full px-3 py-2.5 rounded-xl border border-nude-200 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">Categoria</label>
+            <select id="tx-category" class="w-full px-3 py-2.5 rounded-xl border border-nude-200 text-sm bg-white">
+              <option value="Atendimento">Atendimento / Consulta</option>
+              <option value="Materiais">Materiais Odontológicos</option>
+              <option value="Laboratório">Prótese / Laboratório</option>
+              <option value="Estrutura">Aluguel / Contas Fixas</option>
+              <option value="Impostos">Impostos / Taxas</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-nude-700 mb-1">Forma de Pagamento</label>
+            <select id="tx-method" class="w-full px-3 py-2.5 rounded-xl border border-nude-200 text-sm bg-white">
+              <option value="Pix">Pix</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Transferência">Transferência</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl nude-gradient-bg text-white font-semibold text-sm shadow-md">Confirmar Lançamento</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: FICHA DO PACIENTE ===================== -->
+  <div id="patient-detail-modal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-nude-100 pb-3">
+        <div>
+          <h3 id="detail-pat-name" class="font-serif text-xl font-bold text-nude-900">Paciente</h3>
+          <p id="detail-pat-sub" class="text-xs text-nude-600"></p>
+        </div>
+        <button onclick="closeModal('patient-detail-modal')" class="p-1.5 rounded-lg text-nude-500 hover:bg-nude-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="detail-pat-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: INSTRUÇÕES DE INSTALAÇÃO ===================== -->
+  <div id="install-modal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-nude-900">Instalar no Celular</h3>
+        <button onclick="closeModal('install-modal')" class="p-1.5 rounded-lg text-nude-500 hover:bg-nude-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3 text-xs text-nude-800">
+        <div class="p-3.5 rounded-2xl bg-nude-50 border border-nude-200 space-y-1">
+          <p class="font-bold text-nude-900">iPhone / iPad (Safari)</p>
+          <p>1. Abra este link no navegador <strong>Safari</strong>.</p>
+          <p>2. Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima).</p>
+          <p>3. Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-nude-50 border border-nude-200 space-y-1">
+          <p class="font-bold text-nude-900">Android (Google Chrome)</p>
+          <p>1. Abra este link no <strong>Chrome</strong>.</p>
+          <p>2. Toque nos <strong>três pontos (⋮)</strong> no canto superior direito.</p>
+          <p>3. Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</p>
+        </div>
+      </div>
+      <button onclick="closeModal('install-modal')" class="w-full py-2.5 rounded-xl nude-gradient-bg text-white font-semibold text-xs">Entendi</button>
+    </div>
+  </div>
+
+  <!-- ===================== ÁREA DE IMPRESSÃO DE RECIBO ===================== -->
+  <div id="print-receipt-area" class="hidden"></div>
+
+  <script>
+    // ==================== ESTADO & STORAGE ====================
+    const STORAGE_KEY = 'gd_clinica_data_v3';
+    const AUTH_KEY = 'gd_clinica_user_v3';
+    const PIN_KEY = 'gd_clinica_pin_v3';
+
+    let state = {
+      clinicCode: 'GD-44051',
+      patients: [],
+      receivables: [],
+      transactions: []
+    };
+
+    let currentUser = null;
+    let authMode = 'login';
+    let receivableFilter = 'all';
+    let cashflowChartInstance = null;
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        state = JSON.parse(saved);
+      } else {
+        const today = new Date().toISOString().split('T')[0];
+        state = {
+          clinicCode: 'GD-44051',
+          patients: [
+            {
+              id: 'p1',
+              name: 'Mariana Costa',
+              phone: '21998887766',
+              cpf: '123.456.789-00',
+              procedure: 'Clareamento + Restauração Estética',
+              total: 1200,
+              notes: 'Paciente sensível, utilizar dessensibilizante antes da sessão.',
+              evolutions: [{ date: today, text: 'Avaliação inicial e profilaxia concluídas.' }]
+            }
+          ],
+          receivables: [
+            { id: 'r1', patientId: 'p1', patientName: 'Mariana Costa', phone: '21998887766', procedure: 'Clareamento + Restauração Estética', installment: '1/2', amount: 600, dueDate: today, status: 'paid', paidMethod: 'Pix', paidDate: today },
+            { id: 'r2', patientId: 'p1', patientName: 'Mariana Costa', phone: '21998887766', procedure: 'Clareamento + Restauração Estética', installment: '2/2', amount: 600, dueDate: addMonths(today, 1), status: 'pending', paidMethod: '', paidDate: '' }
+          ],
+          transactions: [
+            { id: 't1', type: 'income', description: 'Parcela 1/2 - Mariana Costa', amount: 600, date: today, category: 'Atendimento', method: 'Pix', author: 'Dra. Gabriela' },
+            { id: 't2', type: 'expense', description: 'Kit Resina e Descartáveis', amount: 185, date: today, category: 'Materiais', method: 'Cartão de Débito', author: 'Dra. Gabriela' }
+          ]
+        };
+        saveState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    // ==================== AUTENTICAÇÃO & PIN ====================
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const loginBtn = document.getElementById('tab-login-btn');
+      const regBtn = document.getElementById('tab-register-btn');
+      const nameField = document.getElementById('auth-name-field');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'register') {
+        regBtn.className = 'py-2 rounded-lg bg-white text-nude-900 shadow-sm transition';
+        loginBtn.className = 'py-2 rounded-lg text-nude-700 transition';
+        nameField.classList.remove('hidden');
+        submitBtn.textContent = 'Criar Conta e Entrar';
+      } else {
+        loginBtn.className = 'py-2 rounded-lg bg-white text-nude-900 shadow-sm transition';
+        regBtn.className = 'py-2 rounded-lg text-nude-700 transition';
+        nameField.classList.add('hidden');
+        submitBtn.textContent = 'Acessar Sistema';
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim() || 'Dra. Gabriela Diniz';
+      const email = document.getElementById('auth-email').value.trim();
+      const code = document.getElementById('auth-clinic-code').value.trim().toUpperCase() || 'GD-44051';
+
+      currentUser = { name, email, clinicCode: code };
+      state.clinicCode = code;
+      localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
+      saveState();
+      document.getElementById('auth-screen').classList.add('hidden');
+      updateUserUI();
+    }
+
+    function enterOfflineMode() {
+      currentUser = { name: 'Dra. Gabriela Diniz', email: 'local@clinica.gd', clinicCode: state.clinicCode || 'GD-44051' };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
+      document.getElementById('auth-screen').classList.add('hidden');
+      updateUserUI();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(AUTH_KEY);
+      currentUser = null;
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    function updateUserUI() {
+      if (!currentUser) return;
+      document.getElementById('welcome-user-label').textContent = `Olá, ${currentUser.name}`;
+      document.getElementById('header-clinic-badge').textContent = `Clínica ${state.clinicCode}`;
+      document.getElementById('settings-clinic-code').textContent = state.clinicCode;
+    }
+
+    function checkPinOnBoot() {
+      const savedPin = localStorage.getItem(PIN_KEY);
+      if (savedPin) {
+        document.getElementById('pin-lock-screen').classList.remove('hidden');
+        document.getElementById('pin-status-badge').textContent = 'Ativo';
+      }
+    }
+
+    function checkPinUnlock(val) {
+      const savedPin = localStorage.getItem(PIN_KEY);
+      if (val.length === 4) {
+        if (val === savedPin) {
+          document.getElementById('pin-lock-screen').classList.add('hidden');
+          document.getElementById('pin-unlock-input').value = '';
+          document.getElementById('pin-error-msg').classList.add('hidden');
+        } else {
+          document.getElementById('pin-error-msg').classList.remove('hidden');
+          document.getElementById('pin-unlock-input').value = '';
+        }
+      }
+    }
+
+    function savePinSetting() {
+      const pin = document.getElementById('new-pin-input').value.trim();
+      if (!/^\d{4}$/.test(pin)) {
+        alert('Digite exatamente 4 números para o PIN.');
+        return;
+      }
+      localStorage.setItem(PIN_KEY, pin);
+      document.getElementById('new-pin-input').value = '';
+      document.getElementById('pin-status-badge').textContent = 'Ativo';
+      alert('PIN de segurança ativado com sucesso!');
+    }
+
+    function removePinSetting() {
+      localStorage.removeItem(PIN_KEY);
+      document.getElementById('pin-status-badge').textContent = 'Desativado';
+      alert('Bloqueio por PIN removido.');
+    }
+
+    // ==================== NAVEGAÇÃO & MODAIS ====================
+    function switchTab(tab) {
+      ['dashboard', 'patients', 'receivables', 'cashflow', 'settings'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${id}`);
+        btn.classList.remove('text-nude-600', 'font-semibold');
+        btn.classList.add('text-nude-400');
+      });
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${tab}`);
+      activeBtn.classList.remove('text-nude-400');
+      activeBtn.classList.add('text-nude-600', 'font-semibold');
+    }
+
+    function openPatientModal() {
+      document.getElementById('pat-first-due').value = new Date().toISOString().split('T')[0];
+      document.getElementById('patient-modal').classList.remove('hidden');
+    }
+
+    function openTransactionModal() {
+      document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('transaction-modal').classList.remove('hidden');
+    }
+
+    function openInstallModal() {
+      document.getElementById('install-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // ==================== PACIENTES & PARCELAS ====================
+    function savePatient(e) {
+      e.preventDefault();
+      const name = document.getElementById('pat-name').value.trim();
+      const phone = document.getElementById('pat-phone').value.trim();
+      const cpf = document.getElementById('pat-cpf').value.trim();
+      const procedure = document.getElementById('pat-procedure').value.trim();
+      const total = parseFloat(document.getElementById('pat-total').value) || 0;
+      const installments = parseInt(document.getElementById('pat-installments').value) || 1;
+      const firstDue = document.getElementById('pat-first-due').value;
+      const notes = document.getElementById('pat-notes').value.trim();
+
+      const patientId = 'pat_' + Date.now();
+      state.patients.unshift({
+        id: patientId,
+        name,
+        phone,
+        cpf,
+        procedure,
+        total,
+        notes,
+        evolutions: notes ? [{ date: new Date().toISOString().split('T')[0], text: notes }] : []
+      });
+
+      const partValue = +(total / installments).toFixed(2);
+      for (let i = 0; i < installments; i++) {
+        state.receivables.push({
+          id: `rec_${Date.now()}_${i}`,
+          patientId,
+          patientName: name,
+          phone,
+          procedure,
+          installment: `${i + 1}/${installments}`,
+          amount: partValue,
+          dueDate: addMonths(firstDue, i),
+          status: 'pending',
+          paidMethod: '',
+          paidDate: ''
+        });
+      }
+
+      e.target.reset();
+      closeModal('patient-modal');
+      saveState();
+    }
+
+    function openPatientDetail(patientId) {
+      const p = state.patients.find(item => item.id === patientId);
+      if (!p) return;
+      const recs = state.receivables.filter(r => r.patientId === patientId);
+
+      document.getElementById('detail-pat-name').textContent = p.name;
+      document.getElementById('detail-pat-sub').textContent = `${p.procedure} • Total: ${formatBRL(p.total)}`;
+
+      const body = document.getElementById('detail-pat-body');
+      body.innerHTML = `
+        <div class="bg-nude-50 p-3.5 rounded-2xl border border-nude-200 text-xs space-y-1">
+          <p><strong>Telefone:</strong> ${p.phone || 'Não informado'}</p>
+          <p><strong>CPF:</strong> ${p.cpf || 'Não informado'}</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-nude-700 mb-2">Parcelas do Tratamento</h4>
+          <div class="space-y-2">
+            ${recs.map(r => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl border border-nude-200 text-xs">
+                <div>
+                  <span class="font-bold">Parcela ${r.installment}</span> • Venc: ${formatDateBR(r.dueDate)}
+                  <span class="block text-nude-600">${formatBRL(r.amount)}</span>
+                </div>
+                ${r.status === 'paid'
+                  ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Pago (${r.paidMethod})</span>`
+                  : `<button onclick="markReceivablePaid('${r.id}'); openPatientDetail('${p.id}')" class="px-3 py-1.5 rounded-lg nude-gradient-bg text-white font-semibold">Dar Baixa</button>`
+                }
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-nude-700 mb-2">Evolução Clínica</h4>
+          <div class="flex gap-2 mb-2">
+            <input type="text" id="new-evo-text" placeholder="Registrar evolução da sessão..." class="flex-1 px-3 py-2 rounded-xl border border-nude-200 text-xs" />
+            <button onclick="addEvolution('${p.id}')" class="px-3.5 py-2 rounded-xl bg-nude-800 text-white text-xs font-semibold">Adicionar</button>
+          </div>
+          <div class="space-y-1.5 max-h-36 overflow-y-auto">
+            ${(p.evolutions || []).map(ev => `
+              <div class="p-2.5 rounded-xl bg-nude-50 text-xs border border-nude-100">
+                <span class="text-[10px] font-bold text-nude-500">${formatDateBR(ev.date)}</span>
+                <p class="text-nude-900 mt-0.5">${ev.text}</p>
+              </div>
+            `).join('') || '<p class="text-xs text-nude-500">Nenhuma evolução registrada ainda.</p>'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('patient-detail-modal').classList.remove('hidden');
+    }
+
+    function addEvolution(patientId) {
+      const input = document.getElementById('new-evo-text');
+      const text = input.value.trim();
+      if (!text) return;
+      const p = state.patients.find(item => item.id === patientId);
+      if (p) {
+        p.evolutions = p.evolutions || [];
+        p.evolutions.unshift({ date: new Date().toISOString().split('T')[0], text });
+        saveState();
+        openPatientDetail(patientId);
+      }
+    }
+
+    // ==================== RECEBIMENTOS & RECIBO ====================
+    function setReceivableFilter(filter) {
+      receivableFilter = filter;
+      ['all', 'pending', 'paid'].forEach(f => {
+        const btn = document.getElementById(`rec-filter-${f}`);
+        btn.className = f === filter
+          ? 'px-3 py-1.5 rounded-lg bg-white text-nude-900 shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-nude-600';
+      });
+      renderReceivables();
+    }
+
+    function markReceivablePaid(recId) {
+      const rec = state.receivables.find(r => r.id === recId);
+      if (!rec || rec.status === 'paid') return;
+
+      const method = prompt('Forma de pagamento (Pix, Cartão de Crédito, Cartão de Débito, Dinheiro):', 'Pix') || 'Pix';
+      const today = new Date().toISOString().split('T')[0];
+
+      rec.status = 'paid';
+      rec.paidMethod = method;
+      rec.paidDate = today;
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type: 'income',
+        description: `Parcela ${rec.installment} - ${rec.patientName} (${rec.procedure})`,
+        amount: rec.amount,
+        date: today,
+        category: 'Atendimento',
+        method,
+        author: currentUser?.name || 'Dra. Gabriela'
+      });
+
+      saveState();
+    }
+
+    function sendWhatsAppCharge(recId) {
+      const rec = state.receivables.find(r => r.id === recId);
+      if (!rec) return;
+      const cleanPhone = (rec.phone || '').replace(/\D/g, '');
+      const msg = encodeURIComponent(
+        `Olá, ${rec.patientName}! Tudo bem?
+` +
+        `Passando para lembrar do vencimento da parcela *${rec.installment}* (${rec.procedure}) no valor de *${formatBRL(rec.amount)}*, com data em *${formatDateBR(rec.dueDate)}*.
+
+` +
+        `Atenciosamente,
+*Consultório Dra. Gabriela Diniz (CRO-RJ: 44051)*`
+      );
+      window.open(`https://wa.me/${cleanPhone ? '55' + cleanPhone : ''}?text=${msg}`, '_blank');
+    }
+
+    function printReceipt(recId) {
+      const rec = state.receivables.find(r => r.id === recId);
+      if (!rec) return;
+
+      const area = document.getElementById('print-receipt-area');
+      area.classList.remove('hidden');
+      area.innerHTML = `
+        <div class="max-w-xl mx-auto border-2 border-nude-400 rounded-3xl p-8 text-nude-900 space-y-6">
+          <div class="text-center border-b border-nude-200 pb-4">
+            <h1 class="font-serif text-3xl font-bold text-nude-800">Dra. Gabriela Diniz</h1>
+            <p class="text-xs uppercase tracking-widest text-nude-600 mt-1">Cirurgiã-Dentista • CRO-RJ: 44051</p>
+          </div>
+          <div class="text-center">
+            <h2 class="text-lg font-bold uppercase tracking-wider">Recibo de Pagamento</h2>
+            <p class="text-2xl font-bold text-nude-800 mt-2">${formatBRL(rec.amount)}</p>
+          </div>
+          <p class="text-sm leading-relaxed">
+            Recebi de <strong>${rec.patientName}</strong> a importância de <strong>${formatBRL(rec.amount)}</strong>,
+            referente à parcela <strong>${rec.installment}</strong> do tratamento odontológico:
+            <strong>${rec.procedure}</strong>, pago via <strong>${rec.paidMethod || 'Pix'}</strong>.
+          </p>
+          <div class="pt-6 text-right text-xs text-nude-600">
+            Rio de Janeiro, ${formatDateBR(rec.paidDate || new Date().toISOString().split('T')[0])}
+          </div>
+          <div class="pt-8 text-center">
+            <div class="w-64 border-t border-nude-600 mx-auto pt-2 text-xs font-semibold">
+              Dra. Gabriela Diniz • CRO-RJ: 44051
+            </div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => {
+        window.print();
+        area.classList.add('hidden');
+      }, 200);
+    }
+
+    // ==================== FLUXO DE CAIXA ====================
+    function saveTransaction(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="tx-type"]:checked').value;
+      const description = document.getElementById('tx-desc').value.trim();
+      const amount = parseFloat(document.getElementById('tx-amount').value) || 0;
+      const date = document.getElementById('tx-date').value;
+      const category = document.getElementById('tx-category').value;
+      const method = document.getElementById('tx-method').value;
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type,
+        description,
+        amount,
+        date,
+        category,
+        method,
+        author: currentUser?.name || 'Dra. Gabriela'
+      });
+
+      e.target.reset();
+      closeModal('transaction-modal');
+      saveState();
+    }
+
+    function deleteTransaction(txId) {
+      if (!confirm('Deseja excluir este lançamento do caixa?')) return;
+      state.transactions = state.transactions.filter(t => t.id !== txId);
+      saveState();
+    }
+
+    // ==================== RENDERIZAÇÃO ====================
+    function renderAll() {
+      renderDashboard();
+      renderPatients();
+      renderReceivables();
+      renderCashflow();
+      lucide.createIcons();
+    }
+
+    function renderDashboard() {
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      const monthTx = state.transactions.filter(t => t.date.startsWith(currentMonth));
+
+      const received = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+      const expenses = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      const pendingList = state.receivables.filter(r => r.status === 'pending');
+      const pendingTotal = pendingList.reduce((s, r) => s + r.amount, 0);
+
+      document.getElementById('kpi-received').textContent = formatBRL(received);
+      document.getElementById('kpi-expenses').textContent = formatBRL(expenses);
+      document.getElementById('kpi-pending').textContent = formatBRL(pendingTotal);
+      document.getElementById('kpi-pending-count').textContent = `${pendingList.length} parcela(s) em aberto`;
+      document.getElementById('kpi-balance').textContent = formatBRL(received - expenses);
+
+      const upcomingEl = document.getElementById('dashboard-upcoming-list');
+      const sortedPending = [...pendingList].sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 5);
+      upcomingEl.innerHTML = sortedPending.length
+        ? sortedPending.map(r => `
+          <div class="p-2.5 rounded-xl bg-nude-50 border border-nude-200 flex items-center justify-between text-xs">
+            <div>
+              <p class="font-bold text-nude-900">${r.patientName}</p>
+              <span class="text-[11px] text-nude-600">Parc. ${r.installment} • ${formatDateBR(r.dueDate)}</span>
+            </div>
+            <div class="text-right">
+              <strong class="block text-nude-900">${formatBRL(r.amount)}</strong>
+              <button onclick="markReceivablePaid('${r.id}')" class="text-[11px] font-semibold text-emerald-700 hover:underline">Receber</button>
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-xs text-nude-500 text-center py-8">Nenhuma parcela pendente.</p>';
+
+      renderChart();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('cashflowChart');
+      if (!ctx) return;
+
+      const labels = [];
+      const incomeData = [];
+      const expenseData = [];
+      const now = new Date();
+
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const ym = d.toISOString().slice(0, 7);
+        labels.push(d.toLocaleDateString('pt-BR', { month: 'short' }).toUpperCase());
+
+        const txs = state.transactions.filter(t => t.date.startsWith(ym));
+        incomeData.push(txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0));
+        expenseData.push(txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0));
+      }
+
+      if (cashflowChartInstance) cashflowChartInstance.destroy();
+      cashflowChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Receitas', data: incomeData, backgroundColor: '#A37E6B', borderRadius: 6 },
+            { label: 'Despesas', data: expenseData, backgroundColor: '#E2C6B5', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, grid: { color: '#F3EAE4' } }, x: { grid: { display: false } } }
+        }
+      });
+    }
+
+    function renderPatients() {
+      const query = (document.getElementById('patient-search').value || '').toLowerCase();
+      const filtered = state.patients.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        (p.phone || '').includes(query) ||
+        p.procedure.toLowerCase().includes(query)
+      );
+
+      const container = document.getElementById('patients-list');
+      container.innerHTML = filtered.length
+        ? filtered.map(p => {
+          const recs = state.receivables.filter(r => r.patientId === p.id);
+          const paid = recs.filter(r => r.status === 'paid').reduce((s, r) => s + r.amount, 0);
+          return `
+            <div onclick="openPatientDetail('${p.id}')" class="card-elevated rounded-2xl p-4 cursor-pointer hover:border-nude-400 transition space-y-2">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="font-bold text-nude-900">${p.name}</h3>
+                  <p class="text-xs text-nude-600">${p.procedure}</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-nude-100 text-nude-800">${formatBRL(p.total)}</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-nude-600 pt-2 border-t border-nude-100">
+                <span>Pago: <strong class="text-emerald-700">${formatBRL(paid)}</strong></span>
+                <span>${recs.length} parcela(s) • Ver ficha →</span>
+              </div>
+            </div>
+          `;
+        }).join('')
+        : '<p class="text-xs text-nude-500 col-span-2 text-center py-8">Nenhum paciente encontrado.</p>';
+    }
+
+    function renderReceivables() {
+      const filtered = state.receivables.filter(r => receivableFilter === 'all' || r.status === receivableFilter);
+      const container = document.getElementById('receivables-list');
+
+      container.innerHTML = filtered.length
+        ? filtered.map(r => `
+          <div class="card-elevated rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm text-nude-900">${r.patientName}</h4>
+                <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold ${r.status === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${r.status === 'paid' ? 'Pago' : 'Pendente'}
+                </span>
+              </div>
+              <p class="text-xs text-nude-600 mt-0.5">${r.procedure} • Parcela ${r.installment} • Venc: ${formatDateBR(r.dueDate)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <strong class="text-sm text-nude-900 mr-2">${formatBRL(r.amount)}</strong>
+              ${r.status === 'pending' ? `
+                <button onclick="sendWhatsAppCharge('${r.id}')" title="Cobrar via WhatsApp" class="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                </button>
+                <button onclick="markReceivablePaid('${r.id}')" class="px-3 py-2 rounded-xl nude-gradient-bg text-white text-xs font-semibold">
+                  Dar Baixa
+                </button>
+              ` : `
+                <button onclick="printReceipt('${r.id}')" class="px-3 py-2 rounded-xl bg-nude-100 text-nude-800 text-xs font-semibold flex items-center gap-1">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Recibo
+                </button>
+              `}
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-xs text-nude-500 text-center py-8">Nenhum recebimento nesta categoria.</p>';
+    }
+
+    function renderCashflow() {
+      const typeFilter = document.getElementById('cf-type-filter').value;
+      const monthFilter = document.getElementById('cf-month-filter').value;
+
+      const filtered = state.transactions.filter(t => {
+        const okType = typeFilter === 'all' || t.type === typeFilter;
+        const okMonth = !monthFilter || t.date.startsWith(monthFilter);
+        return okType && okMonth;
+      });
+
+      const container = document.getElementById('cashflow-list');
+      container.innerHTML = filtered.length
+        ? filtered.map(t => `
+          <div class="card-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center ${t.type === 'income' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                <i data-lucide="${t.type === 'income' ? 'arrow-down-left' : 'arrow-up-right'}" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-nude-900">${t.description}</h4>
+                <p class="text-[11px] text-nude-500">${formatDateBR(t.date)} • ${t.category} • ${t.method}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <strong class="text-sm ${t.type === 'income' ? 'text-emerald-700' : 'text-rose-700'}">
+                ${t.type === 'income' ? '+' : '-'} ${formatBRL(t.amount)}
+              </strong>
+              <button onclick="deleteTransaction('${t.id}')" class="text-nude-400 hover:text-rose-600 p-1">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-xs text-nude-500 text-center py-8">Nenhuma movimentação encontrada.</p>';
+    }
+
+    // ==================== BACKUP & COMPARTILHAMENTO ====================
+    function shareClinicWhatsApp() {
+      const msg = encodeURIComponent(
+        `*App Gestão Clínica — Dra. Gabriela Diniz (CRO-RJ: 44051)*
+
+` +
+        `Use o Código da Clínica: *${state.clinicCode}*
+` +
+        `Acesse pelo link: ${window.location.href}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `backup-clinica-gd-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (imported.patients && imported.transactions) {
+            state = imported;
+            saveState();
+            alert('Backup importado com sucesso!');
+          }
+        } catch {
+          alert('Arquivo de backup inválido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const rows = [['Data', 'Tipo', 'Descrição', 'Categoria', 'Forma Pagamento', 'Valor']];
+      state.transactions.forEach(t => {
+        rows.push([t.date, t.type === 'income' ? 'Entrada' : 'Saída', `"${t.description}"`, t.category, t.method, t.amount.toFixed(2)]);
+      });
+      const csv = rows.map(r => r.join(';')).join('
+');
+      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `fluxo-caixa-gd-${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+    }
+
+    // ==================== UTILITÁRIOS ====================
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatDateBR(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function addMonths(dateStr, months) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1 + months, d);
+      return dt.toISOString().split('T')[0];
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      const savedUser = localStorage.getItem(AUTH_KEY);
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        document.getElementById('auth-screen').classList.add('hidden');
+        updateUserUI();
+      }
+      checkPinOnBoot();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
