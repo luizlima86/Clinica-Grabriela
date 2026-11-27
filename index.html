@@ -19,6 +19,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     tailwind.config = {
@@ -61,56 +63,24 @@
       --nude-grad: linear-gradient(145deg, #B5907C 0%, #9E7865 55%, #846150 100%);
     }
 
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
       background-color: var(--bg-main);
       color: #33221B;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overscroll-behavior-y: none;
     }
-
-    .gold-gradient-bg {
-      background: var(--gold-grad);
-    }
-
-    .nude-gradient-bg {
-      background: var(--nude-grad);
-    }
-
-    .gold-text-gradient {
-      background: linear-gradient(135deg, #D9B68C 0%, #9E7245 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
+    .gold-gradient-bg { background: var(--gold-grad); }
+    .nude-gradient-bg { background: var(--nude-grad); }
     .card-elevated {
       background: #FFFFFF;
       border: 1px solid #E8D8CE;
       box-shadow: 0 6px 24px -6px rgba(138, 103, 86, 0.12);
     }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
     @media print {
       body * { visibility: hidden; }
       #print-receipt-area, #print-receipt-area * { visibility: visible; }
-      #print-receipt-area {
-        position: fixed;
-        inset: 0;
-        background: white;
-        padding: 32px;
-        z-index: 9999;
-      }
+      #print-receipt-area { position: fixed; inset: 0; background: white; padding: 32px; z-index: 9999; }
     }
   </style>
 </head>
@@ -119,9 +89,8 @@
   <!-- ===================== TELA DE LOGIN / ACESSO ===================== -->
   <div id="auth-screen" class="fixed inset-0 z-50 nude-gradient-bg flex flex-col items-center justify-center p-5 overflow-y-auto">
     <div class="w-full max-w-md bg-nude-50 rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold/40 my-auto">
-      <!-- Logo Circular GD -->
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-28 h-28 rounded-full shadow-lg flex items-center justify-center mb-3" style="background: radial-gradient(circle at 30% 30%, #B8937F, #8D6A58); border: 2px solid #D9B68C;">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-24 h-24 rounded-full shadow-lg flex items-center justify-center mb-3" style="background: radial-gradient(circle at 30% 30%, #B8937F, #8D6A58); border: 2px solid #D9B68C;">
           <svg viewBox="0 0 200 200" class="w-full h-full">
             <defs>
               <linearGradient id="goldLogoGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -147,13 +116,19 @@
         <p class="text-xs uppercase tracking-[0.2em] text-nude-600 font-semibold mt-0.5">CRO-RJ: 44051 • Gestão Clínica</p>
       </div>
 
+      <!-- Status da Nuvem Supabase -->
+      <div id="cloud-status-banner" class="mb-4 px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between bg-amber-50 border border-amber-200 text-amber-800">
+        <span id="cloud-status-text">Nuvem Supabase não configurada</span>
+        <button type="button" onclick="openCloudConfigModal()" class="underline font-bold ml-2">Configurar</button>
+      </div>
+
       <!-- Abas Entrar / Criar Conta -->
       <div class="grid grid-cols-2 bg-nude-200/70 p-1 rounded-xl mb-4 text-sm font-semibold">
         <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-nude-900 shadow-sm transition">Entrar</button>
         <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-nude-700 transition">Cadastrar Usuário</button>
       </div>
 
-      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3">
         <div id="auth-name-field" class="hidden">
           <label class="block text-xs font-semibold text-nude-700 mb-1">Seu Nome</label>
           <input type="text" id="auth-name" placeholder="Ex: Dra. Gabriela ou Esposo" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm focus:outline-none focus:border-nude-500" />
@@ -164,18 +139,18 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-nude-700 mb-1">Senha</label>
-          <input type="password" id="auth-password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm focus:outline-none focus:border-nude-500" />
+          <input type="password" id="auth-password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm focus:outline-none focus:border-nude-500" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-nude-700 mb-1">Código da Clínica (Opcional para sincronizar)</label>
-          <input type="text" id="auth-clinic-code" placeholder="Ex: GD-44051" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm uppercase focus:outline-none focus:border-nude-500" />
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Código da Clínica (Sincronização)</label>
+          <input type="text" id="auth-clinic-code" value="GD-44051" required class="w-full px-3.5 py-2.5 rounded-xl border border-nude-300 bg-white text-sm uppercase focus:outline-none focus:border-nude-500" />
         </div>
         <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl nude-gradient-bg text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
           Acessar Sistema
         </button>
       </form>
 
-      <div class="relative my-4 flex items-center justify-center">
+      <div class="relative my-3.5 flex items-center justify-center">
         <div class="border-t border-nude-200 w-full"></div>
         <span class="bg-nude-50 px-3 text-[11px] uppercase tracking-wider text-nude-500">ou</span>
         <div class="border-t border-nude-200 w-full"></div>
@@ -183,7 +158,7 @@
 
       <button type="button" onclick="enterOfflineMode()" class="w-full py-2.5 rounded-xl border border-nude-300 bg-white text-nude-800 font-semibold text-xs hover:bg-nude-100 transition flex items-center justify-center gap-2">
         <i data-lucide="smartphone" class="w-4 h-4 text-nude-500"></i>
-        Entrar Direto (Uso Rápido neste Aparelho)
+        Entrar no Modo Local (Sem Internet)
       </button>
     </div>
   </div>
@@ -204,7 +179,6 @@
   <header class="nude-gradient-bg text-white sticky top-0 z-30 shadow-md">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- Mini Logo Circular -->
         <div class="w-12 h-12 rounded-full shrink-0 shadow-inner" style="background: radial-gradient(circle at 30% 30%, #B8937F, #8D6A58); border: 1.5px solid #E5C7A3;">
           <svg viewBox="0 0 200 200" class="w-full h-full">
             <defs>
@@ -221,10 +195,11 @@
         </div>
         <div>
           <h1 class="font-serif text-lg sm:text-xl font-bold leading-tight tracking-wide">Dra. Gabriela Diniz</h1>
-          <div class="flex items-center gap-2 text-[11px] text-nude-100">
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-nude-100">
             <span>CRO-RJ: 44051</span>
             <span>•</span>
             <span id="header-clinic-badge" class="bg-white/15 px-2 py-0.5 rounded-full font-medium">Clínica GD-44051</span>
+            <span id="sync-live-pill" class="px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-100 font-semibold">Local</span>
           </div>
         </div>
       </div>
@@ -261,7 +236,6 @@
         </div>
       </div>
 
-      <!-- Cards KPIs -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="card-elevated rounded-2xl p-4">
           <div class="flex items-center justify-between text-emerald-700 mb-1.5">
@@ -300,7 +274,6 @@
         </div>
       </div>
 
-      <!-- Gráfico + Próximos Vencimentos -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="card-elevated rounded-2xl p-4 lg:col-span-2">
           <div class="flex items-center justify-between mb-3">
@@ -384,14 +357,32 @@
       <div id="cashflow-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- ABA 5: MAIS / COMPARTILHAR & AJUSTES -->
+    <!-- ABA 5: MAIS / NUVEM SUPABASE & AJUSTES -->
     <section id="view-settings" class="hidden space-y-4">
       <div>
-        <h2 class="font-serif text-2xl font-bold text-nude-900">Compartilhamento & Ajustes</h2>
-        <p class="text-xs text-nude-600">Sincronização entre aparelhos, backup e segurança do aplicativo</p>
+        <h2 class="font-serif text-2xl font-bold text-nude-900">Nuvem Supabase & Ajustes</h2>
+        <p class="text-xs text-nude-600">Sincronização em tempo real entre você e sua esposa</p>
       </div>
 
-      <!-- Compartilhar com Esposa / Equipe -->
+      <!-- Configuração Supabase -->
+      <div class="card-elevated rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700">
+              <i data-lucide="cloud" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-nude-900">Conexão Supabase (Tempo Real)</h3>
+              <p class="text-xs text-nude-600" id="settings-cloud-detail">Conecte sua URL e Chave Anon para sincronizar</p>
+            </div>
+          </div>
+          <button onclick="openCloudConfigModal()" class="nude-gradient-bg text-white text-xs font-semibold px-3.5 py-2 rounded-xl">
+            Configurar Chaves
+          </button>
+        </div>
+      </div>
+
+      <!-- Compartilhar com Esposa -->
       <div class="card-elevated rounded-2xl p-5 space-y-3">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-xl bg-nude-100 flex items-center justify-center text-nude-600">
@@ -399,7 +390,7 @@
           </div>
           <div>
             <h3 class="font-bold text-sm text-nude-900">Uso Conjunto (Você e sua Esposa)</h3>
-            <p class="text-xs text-nude-600">Envie o código ou backup atualizado pelo WhatsApp</p>
+            <p class="text-xs text-nude-600">Envie o link e o Código da Clínica pelo WhatsApp</p>
           </div>
         </div>
         <div class="bg-nude-50 border border-nude-200 rounded-xl p-3 flex items-center justify-between">
@@ -495,6 +486,33 @@
       </button>
     </div>
   </nav>
+
+  <!-- ===================== MODAL: CONFIGURAR SUPABASE ===================== -->
+  <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-nude-900">Conectar Banco Supabase</h3>
+        <button onclick="closeModal('cloud-config-modal')" class="p-1.5 rounded-lg text-nude-500 hover:bg-nude-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-nude-600 leading-relaxed">
+        Cole abaixo a <strong>Project URL</strong> e a <strong>anon public key</strong> do seu projeto gratuito no Supabase para ativar o login real e a sincronização instantânea entre aparelhos.
+      </p>
+      <form onsubmit="saveSupabaseConfig(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Supabase Project URL *</label>
+          <input type="url" id="sb-url-input" required placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl border border-nude-200 text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-nude-700 mb-1">Supabase Anon Public Key *</label>
+          <textarea id="sb-key-input" rows="3" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2 rounded-xl border border-nude-200 text-xs"></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-3 rounded-xl nude-gradient-bg text-white font-semibold text-xs shadow-md">Salvar e Conectar</button>
+          <button type="button" onclick="clearSupabaseConfig()" class="px-3.5 py-3 rounded-xl border border-nude-300 text-nude-700 font-semibold text-xs">Desconectar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- ===================== MODAL: NOVO PACIENTE ===================== -->
   <div id="patient-modal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
@@ -648,10 +666,18 @@
   <div id="print-receipt-area" class="hidden"></div>
 
   <script>
-    // ==================== ESTADO & STORAGE ====================
-    const STORAGE_KEY = 'gd_clinica_data_v3';
-    const AUTH_KEY = 'gd_clinica_user_v3';
-    const PIN_KEY = 'gd_clinica_pin_v3';
+    // ==================== CONFIGURAÇÃO SUPABASE ====================
+    // Se quiser deixar fixo no código para não precisar digitar no celular, preencha abaixo:
+    const DEFAULT_SUPABASE_URL = '';
+    const DEFAULT_SUPABASE_ANON_KEY = '';
+
+    const STORAGE_KEY = 'gd_clinica_data_v4';
+    const AUTH_KEY = 'gd_clinica_user_v4';
+    const PIN_KEY = 'gd_clinica_pin_v4';
+    const SB_CFG_KEY = 'gd_supabase_cfg_v4';
+
+    let supabaseClient = null;
+    let realtimeChannel = null;
 
     let state = {
       clinicCode: 'GD-44051',
@@ -665,6 +691,140 @@
     let receivableFilter = 'all';
     let cashflowChartInstance = null;
 
+    function getSupabaseConfig() {
+      const saved = localStorage.getItem(SB_CFG_KEY);
+      if (saved) return JSON.parse(saved);
+      if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
+        return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
+      }
+      return null;
+    }
+
+    function initSupabase() {
+      const cfg = getSupabaseConfig();
+      const banner = document.getElementById('cloud-status-banner');
+      const statusText = document.getElementById('cloud-status-text');
+      const pill = document.getElementById('sync-live-pill');
+      const detail = document.getElementById('settings-cloud-detail');
+
+      if (cfg && cfg.url && cfg.key && window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
+          banner.className = 'mb-4 px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between bg-emerald-50 border border-emerald-200 text-emerald-800';
+          statusText.textContent = 'Nuvem Supabase Conectada';
+          pill.className = 'px-2 py-0.5 rounded-full bg-emerald-400/30 text-white font-semibold';
+          pill.textContent = 'Nuvem Ativa';
+          if (detail) detail.textContent = `Conectado a ${cfg.url}`;
+          return true;
+        } catch (err) {
+          console.error('Erro ao iniciar Supabase:', err);
+        }
+      }
+      supabaseClient = null;
+      banner.className = 'mb-4 px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between bg-amber-50 border border-amber-200 text-amber-800';
+      statusText.textContent = 'Modo Local (Configure Supabase para sincronizar)';
+      pill.className = 'px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-100 font-semibold';
+      pill.textContent = 'Local';
+      return false;
+    }
+
+    function openCloudConfigModal() {
+      const cfg = getSupabaseConfig();
+      if (cfg) {
+        document.getElementById('sb-url-input').value = cfg.url || '';
+        document.getElementById('sb-key-input').value = cfg.key || '';
+      }
+      document.getElementById('cloud-config-modal').classList.remove('hidden');
+    }
+
+    function saveSupabaseConfig(e) {
+      e.preventDefault();
+      const url = document.getElementById('sb-url-input').value.trim();
+      const key = document.getElementById('sb-key-input').value.trim();
+      localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url, key }));
+      initSupabase();
+      closeModal('cloud-config-modal');
+      if (currentUser) syncFromCloud();
+      alert('Configuração do Supabase salva com sucesso!');
+    }
+
+    function clearSupabaseConfig() {
+      localStorage.removeItem(SB_CFG_KEY);
+      initSupabase();
+      closeModal('cloud-config-modal');
+    }
+
+    // ==================== SINCRONIZAÇÃO EM TEMPO REAL ====================
+    async function syncFromCloud() {
+      if (!supabaseClient) return;
+      const code = state.clinicCode || 'GD-44051';
+
+      const [patRes, recRes, txRes] = await Promise.all([
+        supabaseClient.from('patients').select('*').eq('clinic_code', code).order('created_at', { ascending: false }),
+        supabaseClient.from('receivables').select('*').eq('clinic_code', code).order('due_date', { ascending: true }),
+        supabaseClient.from('transactions').select('*').eq('clinic_code', code).order('date', { ascending: false })
+      ]);
+
+      if (!patRes.error && patRes.data) {
+        state.patients = patRes.data.map(p => ({
+          id: p.id,
+          name: p.name,
+          phone: p.phone,
+          cpf: p.cpf,
+          procedure: p.procedure,
+          total: Number(p.total),
+          notes: p.notes,
+          evolutions: p.evolutions || []
+        }));
+      }
+
+      if (!recRes.error && recRes.data) {
+        state.receivables = recRes.data.map(r => ({
+          id: r.id,
+          patientId: r.patient_id,
+          patientName: r.patient_name,
+          phone: r.phone,
+          procedure: r.procedure,
+          installment: r.installment,
+          amount: Number(r.amount),
+          dueDate: r.due_date,
+          status: r.status,
+          paidMethod: r.paid_method || '',
+          paidDate: r.paid_date || ''
+        }));
+      }
+
+      if (!txRes.error && txRes.data) {
+        state.transactions = txRes.data.map(t => ({
+          id: t.id,
+          type: t.type,
+          description: t.description,
+          amount: Number(t.amount),
+          date: t.date,
+          category: t.category,
+          method: t.method,
+          author: t.author || ''
+        }));
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      subscribeRealtime(code);
+    }
+
+    function subscribeRealtime(code) {
+      if (!supabaseClient) return;
+      if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+
+      realtimeChannel = supabaseClient
+        .channel('clinica-realtime-' + code)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'patients', filter: `clinic_code=eq.${code}` }, () => syncFromCloud())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'receivables', filter: `clinic_code=eq.${code}` }, () => syncFromCloud())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'transactions', filter: `clinic_code=eq.${code}` }, () => syncFromCloud())
+        .subscribe();
+    }
+
+    // ==================== STORAGE LOCAL ====================
     function loadState() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -673,32 +833,15 @@
         const today = new Date().toISOString().split('T')[0];
         state = {
           clinicCode: 'GD-44051',
-          patients: [
-            {
-              id: 'p1',
-              name: 'Mariana Costa',
-              phone: '21998887766',
-              cpf: '123.456.789-00',
-              procedure: 'Clareamento + Restauração Estética',
-              total: 1200,
-              notes: 'Paciente sensível, utilizar dessensibilizante antes da sessão.',
-              evolutions: [{ date: today, text: 'Avaliação inicial e profilaxia concluídas.' }]
-            }
-          ],
-          receivables: [
-            { id: 'r1', patientId: 'p1', patientName: 'Mariana Costa', phone: '21998887766', procedure: 'Clareamento + Restauração Estética', installment: '1/2', amount: 600, dueDate: today, status: 'paid', paidMethod: 'Pix', paidDate: today },
-            { id: 'r2', patientId: 'p1', patientName: 'Mariana Costa', phone: '21998887766', procedure: 'Clareamento + Restauração Estética', installment: '2/2', amount: 600, dueDate: addMonths(today, 1), status: 'pending', paidMethod: '', paidDate: '' }
-          ],
-          transactions: [
-            { id: 't1', type: 'income', description: 'Parcela 1/2 - Mariana Costa', amount: 600, date: today, category: 'Atendimento', method: 'Pix', author: 'Dra. Gabriela' },
-            { id: 't2', type: 'expense', description: 'Kit Resina e Descartáveis', amount: 185, date: today, category: 'Materiais', method: 'Cartão de Débito', author: 'Dra. Gabriela' }
-          ]
+          patients: [],
+          receivables: [],
+          transactions: []
         };
-        saveState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
     }
 
-    function saveState() {
+    function saveLocalState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
     }
@@ -724,28 +867,55 @@
       }
     }
 
-    function handleAuthSubmit(e) {
+    async function handleAuthSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('auth-name').value.trim() || 'Dra. Gabriela Diniz';
       const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
       const code = document.getElementById('auth-clinic-code').value.trim().toUpperCase() || 'GD-44051';
+
+      if (supabaseClient) {
+        if (authMode === 'register') {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: { data: { full_name: name, clinic_code: code } }
+          });
+          if (error) {
+            alert('Erro ao cadastrar usuário: ' + error.message);
+            return;
+          }
+          alert('Usuário cadastrado! Se a confirmação de e-mail estiver ativa no Supabase, verifique sua caixa de entrada ou faça login.');
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) {
+            alert('Erro ao entrar: ' + error.message);
+            return;
+          }
+        }
+      }
 
       currentUser = { name, email, clinicCode: code };
       state.clinicCode = code;
       localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
-      saveState();
+      saveLocalState();
       document.getElementById('auth-screen').classList.add('hidden');
       updateUserUI();
+      if (supabaseClient) await syncFromCloud();
     }
 
     function enterOfflineMode() {
-      currentUser = { name: 'Dra. Gabriela Diniz', email: 'local@clinica.gd', clinicCode: state.clinicCode || 'GD-44051' };
+      const code = document.getElementById('auth-clinic-code').value.trim().toUpperCase() || 'GD-44051';
+      currentUser = { name: 'Dra. Gabriela Diniz', email: 'local@clinica.gd', clinicCode: code };
+      state.clinicCode = code;
       localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
       document.getElementById('auth-screen').classList.add('hidden');
       updateUserUI();
+      if (supabaseClient) syncFromCloud();
     }
 
-    function logoutUser() {
+    async function logoutUser() {
+      if (supabaseClient) await supabaseClient.auth.signOut();
       localStorage.removeItem(AUTH_KEY);
       currentUser = null;
       document.getElementById('auth-screen').classList.remove('hidden');
@@ -831,7 +1001,7 @@
     }
 
     // ==================== PACIENTES & PARCELAS ====================
-    function savePatient(e) {
+    async function savePatient(e) {
       e.preventDefault();
       const name = document.getElementById('pat-name').value.trim();
       const phone = document.getElementById('pat-phone').value.trim();
@@ -843,7 +1013,9 @@
       const notes = document.getElementById('pat-notes').value.trim();
 
       const patientId = 'pat_' + Date.now();
-      state.patients.unshift({
+      const evolutions = notes ? [{ date: new Date().toISOString().split('T')[0], text: notes }] : [];
+
+      const newPatient = {
         id: patientId,
         name,
         phone,
@@ -851,12 +1023,13 @@
         procedure,
         total,
         notes,
-        evolutions: notes ? [{ date: new Date().toISOString().split('T')[0], text: notes }] : []
-      });
+        evolutions
+      };
 
       const partValue = +(total / installments).toFixed(2);
+      const newReceivables = [];
       for (let i = 0; i < installments; i++) {
-        state.receivables.push({
+        newReceivables.push({
           id: `rec_${Date.now()}_${i}`,
           patientId,
           patientName: name,
@@ -871,9 +1044,41 @@
         });
       }
 
+      state.patients.unshift(newPatient);
+      state.receivables.push(...newReceivables);
+      saveLocalState();
+
+      if (supabaseClient) {
+        await supabaseClient.from('patients').insert({
+          id: patientId,
+          clinic_code: state.clinicCode,
+          name,
+          phone,
+          cpf,
+          procedure,
+          total,
+          notes,
+          evolutions
+        });
+
+        await supabaseClient.from('receivables').insert(
+          newReceivables.map(r => ({
+            id: r.id,
+            clinic_code: state.clinicCode,
+            patient_id: r.patientId,
+            patient_name: r.patientName,
+            phone: r.phone,
+            procedure: r.procedure,
+            installment: r.installment,
+            amount: r.amount,
+            due_date: r.dueDate,
+            status: 'pending'
+          }))
+        );
+      }
+
       e.target.reset();
       closeModal('patient-modal');
-      saveState();
     }
 
     function openPatientDetail(patientId) {
@@ -929,7 +1134,7 @@
       document.getElementById('patient-detail-modal').classList.remove('hidden');
     }
 
-    function addEvolution(patientId) {
+    async function addEvolution(patientId) {
       const input = document.getElementById('new-evo-text');
       const text = input.value.trim();
       if (!text) return;
@@ -937,8 +1142,12 @@
       if (p) {
         p.evolutions = p.evolutions || [];
         p.evolutions.unshift({ date: new Date().toISOString().split('T')[0], text });
-        saveState();
+        saveLocalState();
         openPatientDetail(patientId);
+
+        if (supabaseClient) {
+          await supabaseClient.from('patients').update({ evolutions: p.evolutions }).eq('id', patientId);
+        }
       }
     }
 
@@ -954,7 +1163,7 @@
       renderReceivables();
     }
 
-    function markReceivablePaid(recId) {
+    async function markReceivablePaid(recId) {
       const rec = state.receivables.find(r => r.id === recId);
       if (!rec || rec.status === 'paid') return;
 
@@ -965,7 +1174,7 @@
       rec.paidMethod = method;
       rec.paidDate = today;
 
-      state.transactions.unshift({
+      const tx = {
         id: 'tx_' + Date.now(),
         type: 'income',
         description: `Parcela ${rec.installment} - ${rec.patientName} (${rec.procedure})`,
@@ -974,9 +1183,30 @@
         category: 'Atendimento',
         method,
         author: currentUser?.name || 'Dra. Gabriela'
-      });
+      };
 
-      saveState();
+      state.transactions.unshift(tx);
+      saveLocalState();
+
+      if (supabaseClient) {
+        await supabaseClient.from('receivables').update({
+          status: 'paid',
+          paid_method: method,
+          paid_date: today
+        }).eq('id', recId);
+
+        await supabaseClient.from('transactions').insert({
+          id: tx.id,
+          clinic_code: state.clinicCode,
+          type: tx.type,
+          description: tx.description,
+          amount: tx.amount,
+          date: tx.date,
+          category: tx.category,
+          method: tx.method,
+          author: tx.author
+        });
+      }
     }
 
     function sendWhatsAppCharge(recId) {
@@ -1033,7 +1263,7 @@
     }
 
     // ==================== FLUXO DE CAIXA ====================
-    function saveTransaction(e) {
+    async function saveTransaction(e) {
       e.preventDefault();
       const type = document.querySelector('input[name="tx-type"]:checked').value;
       const description = document.getElementById('tx-desc').value.trim();
@@ -1042,7 +1272,7 @@
       const category = document.getElementById('tx-category').value;
       const method = document.getElementById('tx-method').value;
 
-      state.transactions.unshift({
+      const tx = {
         id: 'tx_' + Date.now(),
         type,
         description,
@@ -1051,17 +1281,37 @@
         category,
         method,
         author: currentUser?.name || 'Dra. Gabriela'
-      });
+      };
+
+      state.transactions.unshift(tx);
+      saveLocalState();
+
+      if (supabaseClient) {
+        await supabaseClient.from('transactions').insert({
+          id: tx.id,
+          clinic_code: state.clinicCode,
+          type: tx.type,
+          description: tx.description,
+          amount: tx.amount,
+          date: tx.date,
+          category: tx.category,
+          method: tx.method,
+          author: tx.author
+        });
+      }
 
       e.target.reset();
       closeModal('transaction-modal');
-      saveState();
     }
 
-    function deleteTransaction(txId) {
+    async function deleteTransaction(txId) {
       if (!confirm('Deseja excluir este lançamento do caixa?')) return;
       state.transactions = state.transactions.filter(t => t.id !== txId);
-      saveState();
+      saveLocalState();
+
+      if (supabaseClient) {
+        await supabaseClient.from('transactions').delete().eq('id', txId);
+      }
     }
 
     // ==================== RENDERIZAÇÃO ====================
@@ -1175,7 +1425,7 @@
             </div>
           `;
         }).join('')
-        : '<p class="text-xs text-nude-500 col-span-2 text-center py-8">Nenhum paciente encontrado.</p>';
+        : '<p class="text-xs text-nude-500 col-span-2 text-center py-8">Nenhum paciente cadastrado ainda.</p>';
     }
 
     function renderReceivables() {
@@ -1234,7 +1484,7 @@
               </div>
               <div>
                 <h4 class="font-bold text-xs sm:text-sm text-nude-900">${t.description}</h4>
-                <p class="text-[11px] text-nude-500">${formatDateBR(t.date)} • ${t.category} • ${t.method}</p>
+                <p class="text-[11px] text-nude-500">${formatDateBR(t.date)} • ${t.category} • ${t.method}${t.author ? ' • por ' + t.author : ''}</p>
               </div>
             </div>
             <div class="flex items-center gap-2.5">
@@ -1280,7 +1530,7 @@
           const imported = JSON.parse(ev.target.result);
           if (imported.patients && imported.transactions) {
             state = imported;
-            saveState();
+            saveLocalState();
             alert('Backup importado com sucesso!');
           }
         } catch {
@@ -1322,13 +1572,16 @@
     }
 
     // ==================== INICIALIZAÇÃO ====================
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       loadState();
+      const hasCloud = initSupabase();
       const savedUser = localStorage.getItem(AUTH_KEY);
       if (savedUser) {
         currentUser = JSON.parse(savedUser);
+        state.clinicCode = currentUser.clinicCode || 'GD-44051';
         document.getElementById('auth-screen').classList.add('hidden');
         updateUserUI();
+        if (hasCloud) await syncFromCloud();
       }
       checkPinOnBoot();
       renderAll();
