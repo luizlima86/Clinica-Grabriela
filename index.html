@@ -9,17 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Dra. Gabriela Diniz" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Supabase JS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
@@ -64,7 +59,6 @@
       --gold-grad: linear-gradient(135deg, #EAD1B5 0%, #C69C6D 48%, #8C6239 100%);
       --nude-grad: linear-gradient(145deg, #B5907C 0%, #9E7865 55%, #846150 100%);
     }
-
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
       background-color: var(--bg-main);
@@ -88,7 +82,7 @@
 </head>
 <body class="min-h-screen pb-24">
 
-  <!-- ===================== TELA DE LOGIN / ACESSO ===================== -->
+  <!-- TELA DE LOGIN / ACESSO -->
   <div id="auth-screen" style="z-index: 40;" class="fixed inset-0 nude-gradient-bg flex flex-col items-center justify-center p-5 overflow-y-auto">
     <div class="w-full max-w-md bg-nude-50 rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold/40 my-auto">
       <div class="flex flex-col items-center text-center mb-5">
@@ -118,13 +112,11 @@
         <p class="text-xs uppercase tracking-[0.2em] text-nude-600 font-semibold mt-0.5">CRO-RJ: 44051 • Gestão Clínica</p>
       </div>
 
-      <!-- Status da Nuvem Supabase -->
       <div id="cloud-status-banner" class="mb-4 px-3 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between bg-amber-50 border border-amber-200 text-amber-800">
         <span id="cloud-status-text">Nuvem Supabase não configurada</span>
         <button type="button" id="btn-open-cloud-auth" class="underline font-bold ml-2 px-2.5 py-1 rounded bg-amber-200/70 hover:bg-amber-200 cursor-pointer">Configurar</button>
       </div>
 
-      <!-- Abas Entrar / Criar Conta -->
       <div class="grid grid-cols-2 bg-nude-200/70 p-1 rounded-xl mb-4 text-sm font-semibold">
         <button type="button" id="tab-login-btn" class="py-2 rounded-lg bg-white text-nude-900 shadow-sm transition cursor-pointer">Entrar</button>
         <button type="button" id="tab-register-btn" class="py-2 rounded-lg text-nude-700 transition cursor-pointer">Cadastrar Usuário</button>
@@ -165,7 +157,7 @@
     </div>
   </div>
 
-  <!-- ===================== TELA DE BLOQUEIO PIN ===================== -->
+  <!-- TELA DE BLOQUEIO PIN -->
   <div id="pin-lock-screen" style="z-index: 50;" class="hidden fixed inset-0 nude-gradient-bg flex flex-col items-center justify-center p-6 text-white">
     <div class="w-20 h-20 rounded-full bg-white/15 border border-gold-light/50 flex items-center justify-center mb-4">
       <i data-lucide="lock" class="w-9 h-9 text-gold-light"></i>
@@ -177,7 +169,7 @@
     <p id="pin-error-msg" class="text-xs text-red-200 mt-2 hidden">PIN incorreto. Tente novamente.</p>
   </div>
 
-  <!-- ===================== CABEÇALHO SUPERIOR ===================== -->
+  <!-- CABEÇALHO SUPERIOR -->
   <header class="nude-gradient-bg text-white sticky top-0 z-30 shadow-md">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -218,10 +210,10 @@
     </div>
   </header>
 
-  <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
+  <!-- CONTEÚDO PRINCIPAL -->
   <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
 
-    <!-- ABA 1: DASHBOARD / INÍCIO -->
+    <!-- ABA 1: DASHBOARD -->
     <section id="view-dashboard" class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -366,7 +358,6 @@
         <p class="text-xs text-nude-600">Sincronização em tempo real entre você e sua esposa</p>
       </div>
 
-      <!-- Configuração Supabase -->
       <div class="card-elevated rounded-2xl p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
@@ -384,7 +375,6 @@
         </div>
       </div>
 
-      <!-- Compartilhar com Esposa -->
       <div class="card-elevated rounded-2xl p-5 space-y-3">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-xl bg-nude-100 flex items-center justify-center text-nude-600">
@@ -406,7 +396,6 @@
         </div>
       </div>
 
-      <!-- Instalar como App -->
       <div class="card-elevated rounded-2xl p-5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-nude-100 flex items-center justify-center text-nude-600">
@@ -422,7 +411,6 @@
         </button>
       </div>
 
-      <!-- Segurança PIN -->
       <div class="card-elevated rounded-2xl p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
@@ -443,7 +431,6 @@
         </div>
       </div>
 
-      <!-- Backup & Exportação -->
       <div class="card-elevated rounded-2xl p-5 space-y-3">
         <h3 class="font-bold text-sm text-nude-900">Backup e Planilhas</h3>
         <div class="flex flex-wrap gap-2">
@@ -463,7 +450,7 @@
 
   </main>
 
-  <!-- ===================== BARRA DE NAVEGAÇÃO INFERIOR ===================== -->
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
   <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-nude-200 z-30 shadow-lg">
     <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
       <button type="button" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-nude-600 font-semibold cursor-pointer">
@@ -489,7 +476,7 @@
     </div>
   </nav>
 
-  <!-- ===================== MODAL: CONFIGURAR SUPABASE ===================== -->
+  <!-- MODAL: CONFIGURAR SUPABASE -->
   <div id="cloud-config-modal" style="z-index: 60;" class="hidden fixed inset-0 bg-black/60 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -516,7 +503,7 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL: NOVO PACIENTE ===================== -->
+  <!-- MODAL: NOVO PACIENTE -->
   <div id="patient-modal" style="z-index: 55;" class="hidden fixed inset-0 bg-black/50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -565,7 +552,7 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL: NOVO LANÇAMENTO CAIXA ===================== -->
+  <!-- MODAL: NOVO LANÇAMENTO CAIXA -->
   <div id="transaction-modal" style="z-index: 55;" class="hidden fixed inset-0 bg-black/50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -625,7 +612,7 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL: FICHA DO PACIENTE ===================== -->
+  <!-- MODAL: FICHA DO PACIENTE -->
   <div id="patient-detail-modal" style="z-index: 55;" class="hidden fixed inset-0 bg-black/50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-nude-100 pb-3">
@@ -639,7 +626,7 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL: INSTRUÇÕES DE INSTALAÇÃO ===================== -->
+  <!-- MODAL: INSTRUÇÕES DE INSTALAÇÃO -->
   <div id="install-modal" style="z-index: 55;" class="hidden fixed inset-0 bg-black/50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-md p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -664,7 +651,6 @@
     </div>
   </div>
 
-  <!-- ===================== ÁREA DE IMPRESSÃO DE RECIBO ===================== -->
   <div id="print-receipt-area" class="hidden"></div>
 
   <script>
@@ -1211,13 +1197,9 @@
         if (!rec) return;
         const cleanPhone = (rec.phone || '').replace(/\D/g, '');
         const text =
-          'Olá, ' + rec.patientName + '! Tudo bem?
-' +
-          'Passando para lembrar do vencimento da parcela *' + rec.installment + '* (' + rec.procedure + ') no valor de *' + formatBRL(rec.amount) + '*, com data em *' + formatDateBR(rec.dueDate) + '*.
-
-' +
-          'Atenciosamente,
-*Consultório Dra. Gabriela Diniz (CRO-RJ: 44051)*';
+          'Olá, ' + rec.patientName + '! Tudo bem?\n' +
+          'Passando para lembrar do vencimento da parcela *' + rec.installment + '* (' + rec.procedure + ') no valor de *' + formatBRL(rec.amount) + '*, com data em *' + formatDateBR(rec.dueDate) + '*.\n\n' +
+          'Atenciosamente,\n*Consultório Dra. Gabriela Diniz (CRO-RJ: 44051)*';
         window.open('https://wa.me/' + (cleanPhone ? '55' + cleanPhone : '') + '?text=' + encodeURIComponent(text), '_blank');
       }
 
@@ -1489,11 +1471,8 @@
 
       function shareClinicWhatsApp() {
         const text =
-          '*App Gestão Clínica — Dra. Gabriela Diniz (CRO-RJ: 44051)*
-
-' +
-          'Use o Código da Clínica: *' + state.clinicCode + '*
-' +
+          '*App Gestão Clínica — Dra. Gabriela Diniz (CRO-RJ: 44051)*\n\n' +
+          'Use o Código da Clínica: *' + state.clinicCode + '*\n' +
           'Acesse pelo link: ' + window.location.href;
         window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
       }
@@ -1530,9 +1509,8 @@
         state.transactions.forEach(t => {
           rows.push([t.date, t.type === 'income' ? 'Entrada' : 'Saída', '"' + t.description + '"', t.category, t.method, t.amount.toFixed(2)]);
         });
-        const csv = rows.map(r => r.join(';')).join('
-');
-        const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+        const csv = rows.map(r => r.join(';')).join('\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = 'fluxo-caixa-gd-' + new Date().toISOString().split('T')[0] + '.csv';
@@ -1556,7 +1534,6 @@
       }
 
       function bindAllEvents() {
-        // Login e Configuração Nuvem
         document.getElementById('btn-open-cloud-auth').addEventListener('click', openCloudConfigModal);
         document.getElementById('btn-settings-cloud').addEventListener('click', openCloudConfigModal);
         document.getElementById('btn-close-cloud-modal').addEventListener('click', () => closeModal('cloud-config-modal'));
@@ -1568,7 +1545,6 @@
         document.getElementById('auth-form').addEventListener('submit', handleAuthSubmit);
         document.getElementById('btn-offline-mode').addEventListener('click', enterOfflineMode);
 
-        // Cabeçalho e PIN
         document.getElementById('btn-header-install').addEventListener('click', () => openModal('install-modal'));
         document.getElementById('btn-settings-install').addEventListener('click', () => openModal('install-modal'));
         document.getElementById('btn-close-install-modal').addEventListener('click', () => closeModal('install-modal'));
@@ -1579,14 +1555,12 @@
         document.getElementById('btn-save-pin').addEventListener('click', savePinSetting);
         document.getElementById('btn-remove-pin').addEventListener('click', removePinSetting);
 
-        // Navegação Inferior
         document.getElementById('nav-dashboard').addEventListener('click', () => switchTab('dashboard'));
         document.getElementById('nav-patients').addEventListener('click', () => switchTab('patients'));
         document.getElementById('nav-receivables').addEventListener('click', () => switchTab('receivables'));
         document.getElementById('nav-cashflow').addEventListener('click', () => switchTab('cashflow'));
         document.getElementById('nav-settings').addEventListener('click', () => switchTab('settings'));
 
-        // Ações Dashboard / Pacientes / Caixa
         document.getElementById('btn-dash-new-pat').addEventListener('click', openPatientModal);
         document.getElementById('btn-pat-new').addEventListener('click', openPatientModal);
         document.getElementById('btn-close-pat-modal').addEventListener('click', () => closeModal('patient-modal'));
@@ -1600,7 +1574,6 @@
         document.getElementById('btn-dash-see-all').addEventListener('click', () => switchTab('receivables'));
         document.getElementById('btn-close-detail-modal').addEventListener('click', () => closeModal('patient-detail-modal'));
 
-        // Filtros e Backup
         document.getElementById('patient-search').addEventListener('input', renderPatients);
         document.getElementById('rec-filter-all').addEventListener('click', () => setReceivableFilter('all'));
         document.getElementById('rec-filter-pending').addEventListener('click', () => setReceivableFilter('pending'));
@@ -1613,7 +1586,6 @@
         document.getElementById('input-import-json').addEventListener('change', importBackupJSON);
         document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
 
-        // Delegação para botões dinâmicos (Baixa, WhatsApp, Recibo, Ficha, Excluir)
         document.body.addEventListener('click', e => {
           const payBtn = e.target.closest('[data-pay-rec]');
           if (payBtn) {
